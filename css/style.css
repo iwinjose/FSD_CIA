@@ -1,0 +1,35 @@
+/* Tailwind CSS is handling the majority of styles.
+   This file only contains state classes used by script.js for DOM manipulation. */
+
+/* Mobile Nav State */
+.nav-links.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+/* Modal Popup State */
+.popup-overlay.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.popup-overlay.active .popup-content {
+    transform: scale(1) !important;
+}
+
+/* Form Validation States */
+.form-group.error .input-field {
+    border-color: #ef4444 !important; /* Tailwind red-500 */
+    background-color: #fef2f2 !important; /* Tailwind red-50 */
+}
+
+.form-group.error .error-message {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Make sure location status colors match Tailwind's */
+#locationStatus {
+    transition: all 0.3s ease;
+}
