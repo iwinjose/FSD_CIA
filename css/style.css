@@ -1,6 +1,3 @@
-/* Tailwind CSS is handling the majority of styles.
-   This file only contains state classes used by script.js for DOM manipulation. */
-
 /* Mobile Nav State */
 .nav-links.active {
     opacity: 1 !important;

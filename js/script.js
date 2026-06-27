@@ -264,7 +264,7 @@ function showSuccessPopup(title, text) {
 const locationBtn = document.getElementById('locationBtn');
 const locationStatus = document.getElementById('locationStatus');
 
-// Hardcoded turf locations (Bangalore coordinates as an example)
+// Turf locations (Bangalore coordinates as an example)
 const TURF_LOCATIONS = [
     { name: "Arena Prime (HSR Layout)", lat: 12.9121, lon: 77.6446 },
     { name: "Greenfield Turf (Koramangala)", lat: 12.9352, lon: 77.6245 },
@@ -344,3 +344,52 @@ if (locationBtn) {
         );
     });
 }
+
+// Login Form Validation
+document.addEventListener('DOMContentLoaded', () => {
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const emailInput = document.getElementById('loginEmail');
+            const passwordInput = document.getElementById('loginPassword');
+            const errorContainer = document.getElementById('loginError');
+            
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            
+            // Simple email regex
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email) {
+                showError("Please enter your email address.");
+                return;
+            }
+            
+            if (!emailRegex.test(email)) {
+                showError("Please enter a valid email address.");
+                return;
+            }
+            
+            if (!password) {
+                showError("Please enter your password.");
+                return;
+            }
+            
+            if (password.length < 6) {
+                showError("Password must be at least 6 characters long.");
+                return;
+            }
+            
+            // If valid, clear error and simulate login (redirect)
+            errorContainer.classList.add('hidden');
+            window.location.href = 'index.html';
+            
+            function showError(msg) {
+                errorContainer.textContent = msg;
+                errorContainer.classList.remove('hidden');
+            }
+        });
+    }
+});
