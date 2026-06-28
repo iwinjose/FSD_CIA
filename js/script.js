@@ -311,7 +311,7 @@ if (locationBtn) {
                 }).sort((a, b) => a.distance - b.distance);
                 
                 // Build HTML to display turfs
-                let html = `<div class="text-emerald-600 font-semibold mb-3">Found you! Nearest turfs:</div>`;
+                let html = `<div class="text-emerald-600 font-semibold mb-3">Nearest turfs:</div>`;
                 html += `<div class="flex flex-col gap-2 w-full max-w-sm mx-auto">`;
                 turfsWithDistance.forEach(turf => {
                     html += `
@@ -385,6 +385,80 @@ document.addEventListener('DOMContentLoaded', () => {
             // If valid, clear error and simulate login (redirect)
             errorContainer.classList.add('hidden');
             window.location.href = 'index.html';
+            
+            function showError(msg) {
+                errorContainer.textContent = msg;
+                errorContainer.classList.remove('hidden');
+            }
+        });
+    }
+
+    // Registration Form Validation & Display
+    const registerForm = document.getElementById('registerForm');
+    if (registerForm) {
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('regName');
+            const emailInput = document.getElementById('regEmail');
+            const passwordInput = document.getElementById('regPassword');
+            const dobInput = document.getElementById('regDob');
+            const sportInput = document.getElementById('regSport');
+            const avatarInput = document.getElementById('regAvatar');
+            const errorContainer = document.getElementById('registerError');
+            const displaySection = document.getElementById('displaySection');
+            const userDataCard = document.getElementById('userDataCard');
+            
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const dob = dobInput.value;
+            const sport = sportInput.value;
+            const avatarFile = avatarInput.files[0];
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            // Validation
+            if (!name) return showError("Please enter your full name.");
+            if (!email || !emailRegex.test(email)) return showError("Please enter a valid email address.");
+            if (!password || password.length < 6) return showError("Password must be at least 6 characters.");
+            if (!dob) return showError("Please select your date of birth.");
+            if (!sport) return showError("Please select your favorite sport.");
+            
+            errorContainer.classList.add('hidden');
+            
+            // Local Storage (Self Learning)
+            const userData = {
+                name,
+                email,
+                dob,
+                sport,
+                fileName: avatarFile ? avatarFile.name : 'No file chosen',
+                timestamp: new Date().toISOString()
+            };
+            
+            let users = JSON.parse(localStorage.getItem('turfUsers')) || [];
+            users.push(userData);
+            localStorage.setItem('turfUsers', JSON.stringify(users));
+
+            // Arrow function to create display item
+            const createDisplayItem = (label, value) => `
+                <div class="flex justify-between items-center py-2 border-b border-slate-50 last:border-0">
+                    <span class="text-sm text-slate-500">${label}</span>
+                    <span class="text-sm font-medium text-slate-800">${value}</span>
+                </div>
+            `;
+
+            // Display all the data in a card below
+            userDataCard.innerHTML = `
+                ${createDisplayItem('Name', userData.name)}
+                ${createDisplayItem('Email', userData.email)}
+                ${createDisplayItem('Date of Birth', userData.dob)}
+                ${createDisplayItem('Sport', userData.sport)}
+                ${createDisplayItem('Profile Upload', userData.fileName)}
+            `;
+            
+            displaySection.classList.remove('hidden');
             
             function showError(msg) {
                 errorContainer.textContent = msg;
